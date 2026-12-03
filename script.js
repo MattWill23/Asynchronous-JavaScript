@@ -10,20 +10,33 @@ setTimeout(() => {
 console.log(3);
 console.log(4);
 
-//video 2:
+//video 2+3+4:
+const getTodos = () => {
 
 const request = new XMLHttpRequest();
 
 request.addEventListener('readystatechange', () => {
     //console.log(request, request.readyState);
     if(request.readyState === 4 && request.status === 200) {
-        console.log(request, request.responseText);
+callback();
     } else if(request.readyState === 4) {
-        console.log('could not fetch the data');
+callback();
+    }
 });
 
 request.open('GET', 'https://jsonplaceholder.typicode.com/todos/');
 request.send();
 
-//video 3:
+};
 
+getTodos((err, data) => {
+    console.log('callback fired');
+if(err){
+        console.log(err);
+} else {
+            console.log(data);
+}
+});
+
+console.log(3);
+console.log(4);
